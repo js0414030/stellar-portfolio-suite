@@ -78,7 +78,7 @@ const Navigation = () => {
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
             <a
-              href="https://github.com"
+              href="https://github.com/js0414030"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors duration-300"
@@ -86,7 +86,7 @@ const Navigation = () => {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/jatin-sharma-a9506a258/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors duration-300"
@@ -123,7 +123,7 @@ const Navigation = () => {
                 className="glass border-primary/20 hover:border-primary/40 hover:bg-primary/10"
                 asChild
               >
-                <a href="/resume.pdf" download>
+                <a href="https://docs.google.com/document/d/1ThHG5nQIA26Dmmi8UZVfJrkR3i9UZOYN/edit?usp=drive_link&ouid=103757901041718067075&rtpof=true&sd=true" download>
                   <Download className="w-4 h-4 mr-2" />
                   Resume
                 </a>
@@ -214,7 +214,7 @@ const Navigation = () => {
                     className="glass border-primary/20 hover:border-primary/40 hover:bg-primary/10 w-full"
                     asChild
                   >
-                    <a href="/resume.pdf" download>
+                    <a href="https://docs.google.com/document/d/1ThHG5nQIA26Dmmi8UZVfJrkR3i9UZOYN/edit?usp=drive_link&ouid=103757901041718067075&rtpof=true&sd=true" download>
                       <Download className="w-4 h-4 mr-2" />
                       Download Resume
                     </a>
