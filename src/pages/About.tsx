@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Calendar, MapPin, Award, Users, Code, Palette } from 'lucide-react';
+import { MapPin, Award, Users, Code, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -139,13 +139,13 @@ const About = () => {
             </div>
 
              <div className="reveal min-w-0">
-               <div className="relative mx-auto w-full max-w-xl">
-                 <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-gradient-primary p-1 pulse-glow sm:aspect-[5/4] lg:aspect-[4/3]">
+               <div className="mx-auto w-full max-w-md">
+                 <div className="aspect-square w-full overflow-hidden rounded-xl bg-gradient-primary p-1 pulse-glow">
                    {personalInfo?.profile_image_url ? (
                      <img 
                        src={personalInfo.profile_image_url} 
                        alt={personalInfo.full_name}
-                        className="h-full w-full rounded-lg object-cover object-center"
+                        className="h-full w-full rounded-lg bg-muted object-contain"
                      />
                    ) : (
                       <div className="flex h-full w-full items-center justify-center rounded-lg bg-muted text-6xl font-bold text-primary">
@@ -153,21 +153,8 @@ const About = () => {
                      </div>
                    )}
                  </div>
-                 {/* Floating stats */}
-                 {personalInfo?.stats?.[0] && (
-                    <div className="absolute right-3 top-3 hidden max-w-[45%] rounded-lg p-3 sm:block glass">
-                     <div className="text-2xl font-bold gradient-text">{personalInfo.stats[0].value}</div>
-                      <div className="break-words text-sm text-muted-foreground">{personalInfo.stats[0].label}</div>
-                   </div>
-                 )}
-                 {personalInfo?.stats?.[3] && (
-                    <div className="absolute bottom-3 left-3 hidden max-w-[45%] rounded-lg p-3 sm:block glass">
-                     <div className="text-2xl font-bold gradient-text">{personalInfo.stats[3].value}</div>
-                      <div className="break-words text-sm text-muted-foreground">{personalInfo.stats[3].label}</div>
-                   </div>
-                 )}
                   {(personalInfo?.stats?.[0] || personalInfo?.stats?.[3]) && (
-                    <div className="mt-3 grid grid-cols-2 gap-3 sm:hidden">
+                    <div className="mt-3 grid grid-cols-2 gap-3">
                       {[personalInfo?.stats?.[0], personalInfo?.stats?.[3]].filter(Boolean).map((stat) => (
                         <div key={`${stat?.label}-${stat?.value}`} className="glass min-w-0 rounded-lg p-3">
                           <div className="text-xl font-bold gradient-text">{stat?.value}</div>
@@ -183,69 +170,115 @@ const About = () => {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 reveal">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">My Journey</h2>
-            <p className="text-xl text-muted-foreground">
-              A timeline of my professional growth and key milestones
-            </p>
+      <section className="relative overflow-hidden border-y border-border/50 bg-surface/40 py-24">
+        <div className="pointer-events-none absolute -right-40 top-12 h-80 w-80 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-14 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div className="reveal">
+              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
+                <span className="h-px w-8 bg-primary" />
+                Career / Education
+              </p>
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                My <span className="gradient-text">Journey</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                The roles, places, and turning points that have shaped the work I do today.
+              </p>
+            </div>
+            {!experiencesLoading && !experiencesError && experiences.length > 0 && (
+              <div className="reveal flex items-center gap-3 border-l border-primary/30 pl-4 md:mb-1">
+                <span className="text-4xl font-bold tabular-nums gradient-text">
+                  {String(experiences.length).padStart(2, '0')}
+                </span>
+                <span className="text-xs font-medium uppercase leading-relaxed tracking-[0.18em] text-muted-foreground">
+                  Chapters<br />so far
+                </span>
+              </div>
+            )}
           </div>
 
-            <div className="relative">
-              {experiencesLoading || educationLoading ? (
-                <div className="py-12 text-center text-muted-foreground">Loading journey...</div>
-              ) : experiencesError || educationError ? (
-                <Card className="border-destructive/30 bg-card">
-                  <CardContent className="p-8 text-center text-destructive">
-                    Journey details could not be loaded. Please try again later.
-                  </CardContent>
-                </Card>
-              ) : experiences.length > 0 ? (
-                <>
-                  {/* Timeline line */}
-                  <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-primary opacity-30" />
+          <div>
+            {experiencesLoading || educationLoading ? (
+              <div className="py-12 text-center text-muted-foreground">Loading journey...</div>
+            ) : experiencesError || educationError ? (
+              <Card className="border-destructive/30 bg-card">
+                <CardContent className="p-8 text-center text-destructive">
+                  Journey details could not be loaded. Please try again later.
+                </CardContent>
+              </Card>
+            ) : experiences.length > 0 ? (
+              <ol className="space-y-1">
+                {experiences.map((exp, index) => (
+                  <li
+                    key={`${exp.type}-${exp.title}-${index}`}
+                    className="reveal grid grid-cols-[3.25rem_1.25rem_minmax(0,1fr)] gap-x-3 py-3 sm:grid-cols-[5.5rem_2rem_minmax(0,1fr)] sm:gap-x-5 lg:grid-cols-[8rem_2rem_minmax(0,1fr)] lg:gap-x-6"
+                    style={{ animationDelay: `${index * 0.12}s` }}
+                  >
+                    <div className="pt-5 text-right">
+                      <p className="text-sm font-bold tabular-nums text-foreground sm:text-xl lg:text-3xl">
+                        {exp.year}
+                      </p>
+                      <p className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:block">
+                        {exp.type === 'work' ? 'Work' : 'Study'}
+                      </p>
+                    </div>
 
-                  <div className="space-y-12">
-                    {experiences.map((exp, index) => (
-                <div 
-                  key={index}
-                  className="relative flex min-w-0 items-start gap-4 sm:gap-8"
-                >
-                   <div className="relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-primary sm:h-16 sm:w-16">
-                    <Calendar className="w-6 h-6 text-primary-foreground" />
-                  </div>
-                  
-                   <Card className="min-w-0 flex-1 glass border-primary/20 hover:border-primary/40 transition-all duration-300">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between mb-2">
-                        <Badge 
-                          variant={exp.type === 'work' ? 'default' : 'secondary'}
-                          className="mb-2"
-                        >
-                          {exp.year}
-                        </Badge>
-                        <Badge variant="outline">
-                          {exp.type === 'work' ? 'Work' : 'Education'}
-                        </Badge>
-                      </div>
-                      <h3 className="text-xl font-semibold mb-1">{exp.title}</h3>
-                      <p className="text-primary font-medium mb-2">{exp.company}</p>
-                      <p className="text-muted-foreground">{exp.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </>
-        ) : (
-          <Card className="glass border-primary/20">
-            <CardContent className="p-8 text-center">
-              <p className="text-muted-foreground mb-2">No experience or education data yet.</p>
-              <p className="text-sm text-muted-foreground">Add your work experience and education in the Admin Panel to display your journey here.</p>
-            </CardContent>
-          </Card>
-        )}
+                    <div className="relative flex justify-center">
+                      <span
+                        className={`absolute bottom-0 top-0 w-px bg-gradient-to-b from-primary/50 to-secondary/30 ${
+                          index === 0 ? 'top-1/2' : ''
+                        } ${index === experiences.length - 1 ? 'bottom-1/2' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`relative mt-6 h-3 w-3 rounded-full ring-4 ring-background ${
+                          exp.type === 'work' ? 'bg-primary' : 'bg-secondary'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <Card className="group min-w-0 overflow-hidden rounded-2xl border border-primary/15 border-l-2 border-l-primary/60 bg-card/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-elegant">
+                      <CardContent className="p-5 sm:p-7">
+                        <div className="flex flex-wrap items-start justify-between gap-4">
+                          <div className="min-w-0">
+                            <Badge
+                              variant="outline"
+                              className="mb-3 rounded-full border-primary/25 text-[10px] uppercase tracking-[0.16em] text-primary"
+                            >
+                              {exp.type === 'work' ? 'Professional experience' : 'Education'}
+                            </Badge>
+                            <h3 className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+                              {exp.title}
+                            </h3>
+                            <p className="mt-2 flex items-center gap-2 font-medium text-primary">
+                              <span className="h-px w-5 bg-primary/60" aria-hidden="true" />
+                              {exp.company}
+                            </p>
+                          </div>
+                          <span className="font-mono text-xs font-medium tracking-widest text-muted-foreground/70">
+                            {String(index + 1).padStart(2, '0')}
+                            <span className="text-primary/70"> / </span>
+                            {String(experiences.length).padStart(2, '0')}
+                          </span>
+                        </div>
+                        <p className="mt-5 border-t border-border/60 pt-4 leading-relaxed text-muted-foreground">
+                          {exp.description}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <Card className="glass border-primary/20">
+                <CardContent className="p-8 text-center">
+                  <p className="mb-2 text-muted-foreground">No experience or education data yet.</p>
+                  <p className="text-sm text-muted-foreground">Add your work experience and education in the Admin Panel to display your journey here.</p>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </div>
       </section>
