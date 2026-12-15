@@ -284,67 +284,117 @@ const About = () => {
       </section>
 
       {/* Skills Section */}
-      <section className="py-20 bg-surface/50" ref={skillsRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 reveal">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Skills & Expertise</h2>
-            <p className="text-xl text-muted-foreground">
-              Technologies and tools I work with to bring ideas to life
-            </p>
+      <section className="relative overflow-hidden border-t border-border/50 bg-background py-24" ref={skillsRef}>
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage: 'linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+            maskImage: 'linear-gradient(to bottom, black, transparent 85%)'
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-14 grid gap-6 border-b border-border/60 pb-10 md:grid-cols-[1fr_auto] md:items-end reveal">
+            <div>
+              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
+                <span className="h-px w-8 bg-primary" />
+                Skills / Expertise
+              </p>
+              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                Built for <span className="gradient-text">impact.</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                A practical toolkit for turning complex ideas into polished, dependable digital products.
+              </p>
+            </div>
+            {!skillsLoading && !skillsError && skills.length > 0 && (
+              <div className="flex items-center gap-6 md:mb-1">
+                <div className="border-r border-border pr-6 text-right">
+                  <p className="text-3xl font-bold tabular-nums text-foreground">
+                    {String(skills.reduce((total, category) => total + category.items.length, 0)).padStart(2, '0')}
+                  </p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Capabilities</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-3xl font-bold tabular-nums gradient-text">
+                    {String(skills.length).padStart(2, '0')}
+                  </p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Disciplines</p>
+                </div>
+              </div>
+            )}
           </div>
 
-           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-             {skillsLoading ? (
-               <div className="py-12 text-center text-muted-foreground md:col-span-2 lg:col-span-3">Loading skills...</div>
-             ) : skillsError ? (
-               <Card className="border-destructive/30 bg-card md:col-span-2 lg:col-span-3">
-                 <CardContent className="p-8 text-center text-destructive">Skills could not be loaded. Please try again later.</CardContent>
-               </Card>
-             ) : skills.length > 0 ? skills.map((skillCategory) => (
-              <Card 
-                key={skillCategory.category}
-                 className="glass border-primary/20 hover:border-primary/40 transition-all duration-300"
-              >
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-3 mb-6">
-                    <div className="p-2 bg-gradient-primary rounded-lg">
-                      {skillCategory.icon}
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border/60 bg-border/60 md:grid-cols-2">
+            {skillsLoading ? (
+              <div className="bg-background py-16 text-center text-muted-foreground md:col-span-2">Loading capabilities...</div>
+            ) : skillsError ? (
+              <Card className="rounded-none border-0 bg-background md:col-span-2">
+                <CardContent className="p-10 text-center text-destructive">Skills could not be loaded. Please try again later.</CardContent>
+              </Card>
+            ) : skills.length > 0 ? skills.map((skillCategory, categoryIndex) => {
+              const averageLevel = Math.round(
+                skillCategory.items.reduce((total, item) => total + item.level, 0) / skillCategory.items.length
+              );
+
+              return (
+                <article
+                  key={skillCategory.category}
+                  className="group reveal relative min-h-[320px] overflow-hidden bg-card p-6 transition-colors duration-500 hover:bg-surface/70 sm:p-8"
+                  style={{ animationDelay: `${categoryIndex * 0.1}s` }}
+                >
+                  <div className="absolute right-0 top-0 h-20 w-20 bg-gradient-to-bl from-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+                  <div className="mb-10 flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-12 w-12 items-center justify-center border border-primary/25 bg-primary/10 text-primary transition-all duration-500 group-hover:border-primary/50 group-hover:bg-primary group-hover:text-primary-foreground">
+                        {skillCategory.icon}
+                      </div>
+                      <div>
+                        <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                          Discipline {String(categoryIndex + 1).padStart(2, '0')}
+                        </p>
+                        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{skillCategory.category}</h3>
+                      </div>
                     </div>
-                    <h3 className="text-xl font-semibold">{skillCategory.category}</h3>
+                    <div className="text-right">
+                      <p className="text-2xl font-bold tabular-nums text-foreground">{averageLevel}%</p>
+                      <p className="text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Average</p>
+                    </div>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {skillCategory.items.map((skill, skillIndex) => (
-                      <div key={skill.name} className="space-y-2">
-                        <div className="flex justify-between text-sm">
-                          <span className="font-medium">{skill.name}</span>
-                          <span className="text-muted-foreground">{skill.level}%</span>
+                      <div key={skill.name}>
+                        <div className="mb-2 flex items-end justify-between gap-4">
+                          <span className="font-medium text-foreground/90">{skill.name}</span>
+                          <span className="font-mono text-xs tabular-nums text-muted-foreground">{String(skill.level).padStart(2, '0')}</span>
                         </div>
-                        <div className="skill-bar">
-                          <div 
-                            className="skill-progress"
-                            style={{ 
+                        <div className="relative h-1.5 overflow-hidden bg-muted/40">
+                          <div
+                            className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary via-primary-glow to-secondary transition-[width] duration-1000 ease-out"
+                            style={{
                               width: `${skill.level}%`,
-                              transitionDelay: `${skillIndex * 0.1}s`
+                              transitionDelay: `${categoryIndex * 0.1 + skillIndex * 0.08}s`
                             }}
                           />
                         </div>
                       </div>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-            )) : (
-              <Card className="glass border-primary/20 md:col-span-2 lg:col-span-3">
-                <CardContent className="p-8 text-center">
-                  <p className="text-muted-foreground mb-2">No skills data yet.</p>
+                </article>
+              );
+            }) : (
+              <Card className="rounded-none border-0 bg-background md:col-span-2">
+                <CardContent className="p-10 text-center">
+                  <p className="mb-2 text-muted-foreground">No skills data yet.</p>
                   <p className="text-sm text-muted-foreground">Add your skills in the Admin Panel to showcase your expertise here.</p>
                 </CardContent>
               </Card>
             )}
           </div>
-          </div>
-         </section>
+        </div>
+      </section>
        </div>
      </>
    );
