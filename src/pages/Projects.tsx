@@ -78,10 +78,9 @@ const Projects = () => {
   return (
     <>
       <SEOHead 
-        title="Projects - Jatin Sharma"
-        description="Explore my portfolio of full stack development projects, including e-commerce platforms, web applications, and innovative digital solutions built with modern technologies."
-        keywords="projects, portfolio, full stack development, react projects, web applications, Jatin Sharma"
-        url="https://alexchen.dev/projects"
+        title="Projects"
+        description="Explore my projects, technologies, and work."
+        keywords="projects, portfolio, development projects, web applications"
       />
       <div className="min-h-screen">
         <div className="pt-16">
@@ -173,35 +172,50 @@ const Projects = () => {
                     <CardHeader className="p-0">
                       {/* Project Image */}
                       <div className="relative overflow-hidden rounded-t-xl h-48 bg-gradient-primary/20">
+                        {project.image_url && (
+                          <img
+                            src={project.image_url}
+                            alt={project.title}
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        )}
                         <div className="absolute inset-0 bg-gradient-hero/30" />
-                        <div className="absolute inset-0 flex items-center justify-center">
+                        {!project.image_url && (
+                          <div className="absolute inset-0 flex items-center justify-center">
                           <div className="text-4xl font-bold text-primary/50">
                             {project.title.charAt(0)}
                           </div>
-                        </div>
+                          </div>
+                        )}
                         
                         {/* Overlay with links */}
-                        <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="glass border-primary/20"
-                            asChild
-                          >
-                            <a href={project.github_url || '#'} target="_blank" rel="noopener noreferrer">
-                              <Github className="w-4 h-4" />
-                            </a>
-                          </Button>
-                          <Button
-                            size="sm"
-                            className="bg-gradient-primary"
-                            asChild
-                          >
-                            <a href={project.live_url || '#'} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
-                          </Button>
-                        </div>
+                        {(project.github_url || project.live_url) && (
+                          <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
+                          {project.github_url && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="glass border-primary/20"
+                              asChild
+                            >
+                              <a href={project.github_url} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`}>
+                                <Github className="w-4 h-4" />
+                              </a>
+                            </Button>
+                          )}
+                          {project.live_url && (
+                            <Button
+                              size="sm"
+                              className="bg-gradient-primary"
+                              asChild
+                            >
+                              <a href={project.live_url} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live demo`}>
+                                <ExternalLink className="w-4 h-4" />
+                              </a>
+                            </Button>
+                          )}
+                          </div>
+                        )}
                         
                         {project.featured && (
                           <Badge className="absolute top-4 left-4 bg-gradient-accent">

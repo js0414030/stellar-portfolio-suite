@@ -17,7 +17,6 @@ const NotFound = () => {
         title="Page Not Found - 404"
         description="Sorry, the page you're looking for doesn't exist."
         keywords="404, page not found, error"
-        url={`https://alexchen.dev${location.pathname}`}
       />
       <div className="min-h-screen">
         <div className="pt-16">

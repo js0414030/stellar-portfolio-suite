@@ -70,10 +70,9 @@ const Experience = () => {
   return (
     <>
       <SEOHead 
-        title="Experience - Jatin Sharma"
-        description="Explore my professional journey spanning 5+ years in full stack development, from junior developer to senior engineer, with experience at innovative companies."
-        keywords="experience, career, full stack developer, professional journey, work history, Jatin Sharma"
-        url="https://alexchen.dev/experience"
+        title="Experience"
+        description="Explore my professional journey, work history, and education."
+        keywords="experience, career, developer, professional journey, work history"
       />
       <div className="min-h-screen">
         <div className="pt-16">

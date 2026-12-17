@@ -13,7 +13,7 @@ const Index = () => {
   const { personalInfo } = usePersonalInfo();
 
   const roles = personalInfo?.roles || ['Full Stack Developer', 'UI/UX Designer', 'Tech Lead', 'Problem Solver'];
-  const fullName = personalInfo?.full_name || 'Jatin Sharma';
+  const fullName = personalInfo?.full_name || 'Portfolio';
   const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase();
   const description = personalInfo?.description || 'I craft digital experiences that blend beautiful design with robust functionality. Specializing in modern web technologies and passionate about creating solutions that make a difference.';
   const stats = personalInfo?.stats || [
@@ -49,7 +49,7 @@ const Index = () => {
         title={`${fullName} - ${personalInfo?.tagline || 'Full Stack Developer & Designer'}`}
         description={description}
         keywords="full stack developer, react developer, typescript, node.js, web developer, ui/ux designer, portfolio"
-        url="https://alexchen.dev"
+        url={`${window.location.origin}/`}
       />
       <div className="min-h-screen">
         {/* Hero Section */}
@@ -127,14 +127,14 @@ const Index = () => {
                   View My Work
                 </a>
               </Button>
-              {(personalInfo?.resume_url || true) && (
+              {personalInfo?.resume_url && (
                 <Button 
                   variant="outline" 
                   size="lg"
                   className="glass border-primary/20 hover:border-primary/40 hover:bg-primary/10"
                   asChild
                 >
-                  <a href={personalInfo?.resume_url || '/resume.pdf'} download>
+                  <a href={personalInfo.resume_url} download>
                     <Download className="w-5 h-5 mr-2" />
                     Download Resume
                   </a>

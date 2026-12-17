@@ -74,8 +74,7 @@ const Contact = () => {
     ...(personalInfo?.location ? [{
       icon: <MapPin className="w-5 h-5" />,
       label: 'Location',
-      value: personalInfo.location,
-      href: 'https://maps.google.com'
+      value: personalInfo.location
     }] : [])
   ];
 
@@ -128,21 +127,34 @@ const Contact = () => {
 
             {/* Quick Contact Info */}
             <div className="grid md:grid-cols-3 gap-6 max-w-2xl mx-auto reveal">
-              {contactInfo.map((info, index) => (
-                <a
-                  key={info.label}
-                  href={info.href}
-                  target={info.href.startsWith('http') ? '_blank' : undefined}
-                  rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="glass p-4 rounded-xl hover:border-primary/40 transition-all duration-300 hover:scale-105 group"
-                >
-                  <div className="text-primary mb-2 group-hover:scale-110 transition-transform duration-300">
-                    {info.icon}
+              {contactInfo.map((info) => {
+                const content = (
+                  <>
+                    <div className="text-primary mb-2 group-hover:scale-110 transition-transform duration-300">
+                      {info.icon}
+                    </div>
+                    <div className="text-sm text-muted-foreground">{info.label}</div>
+                    <div className="font-medium">{info.value}</div>
+                  </>
+                );
+                const className = "glass p-4 rounded-xl transition-all duration-300 group";
+
+                return info.href ? (
+                  <a
+                    key={info.label}
+                    href={info.href}
+                    target={info.href.startsWith('http') ? '_blank' : undefined}
+                    rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className={`${className} hover:border-primary/40 hover:scale-105`}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={info.label} className={className}>
+                    {content}
                   </div>
-                  <div className="text-sm text-muted-foreground">{info.label}</div>
-                  <div className="font-medium">{info.value}</div>
-                </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,60 +1,40 @@
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Github, ExternalLink, Calendar, User, Code, Lightbulb } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Calendar, ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import SEOHead from '@/components/SEOHead';
+import { useProjectById } from '@/hooks/useProjects';
 
 const ProjectDetail = () => {
   const { id } = useParams();
+  const { project, loading, error } = useProjectById(id || '');
 
-  // Mock project data - in real app, fetch from API
-  const project = {
-    id: 1,
-    title: 'E-Commerce Platform',
-    description: 'A comprehensive e-commerce solution built with modern technologies',
-    longDescription: `This project is a full-featured e-commerce platform that provides businesses with everything they need to sell online. The platform includes a modern storefront, comprehensive admin dashboard, payment processing, inventory management, and customer relationship tools.
-
-The frontend is built with React and TypeScript for type safety and maintainability. The backend uses Node.js with Express and MongoDB for scalable data storage. The application features real-time inventory updates, secure payment processing through Stripe, and a responsive design that works seamlessly across all devices.
-
-Key features include user authentication, shopping cart functionality, order management, payment processing, admin dashboard, inventory tracking, and customer support tools.`,
-    images: ['/placeholder.svg', '/placeholder.svg', '/placeholder.svg'],
-    tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Stripe', 'TailwindCSS'],
-    category: 'Full Stack',
-    date: '2024',
-    duration: '3 months',
-    role: 'Lead Developer',
-    team: '4 people',
-    github: 'https://github.com',
-    live: 'https://example.com',
-    challenges: [
-      'Implementing real-time inventory synchronization across multiple sales channels',
-      'Designing a scalable architecture to handle high traffic during sales events',
-      'Creating an intuitive admin interface for non-technical users',
-      'Ensuring PCI compliance for payment processing'
-    ],
-    solutions: [
-      'Used WebSocket connections for real-time updates with fallback to polling',
-      'Implemented horizontal scaling with load balancers and database clustering',
-      'Conducted extensive user testing and iterative design improvements',
-      'Integrated Stripe for secure, compliant payment processing'
-    ],
-    results: [
-      '40% increase in conversion rate compared to previous platform',
-      '99.9% uptime during Black Friday sales event',
-      '50% reduction in customer support tickets',
-      'Positive feedback from 95% of merchant users'
-    ]
-  };
-
-  if (!project) {
+  if (loading) {
     return (
-      <div className="min-h-screen pt-16 flex items-center justify-center">
+      <div className="flex min-h-[70vh] items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Project not found</h1>
-          <Link to="/projects">
-            <Button>Back to Projects</Button>
-          </Link>
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+          <p className="text-muted-foreground">Loading project...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !project) {
+    return (
+      <div className="flex min-h-[70vh] items-center justify-center px-4">
+        <div className="max-w-md text-center">
+          <h1 className="mb-3 text-2xl font-bold">Project not found</h1>
+          <p className="mb-6 text-muted-foreground">
+            {error || 'This project may have been removed or is no longer available.'}
+          </p>
+          <Button asChild className="bg-gradient-primary">
+            <Link to="/projects">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Projects
+            </Link>
+          </Button>
         </div>
       </div>
     );
@@ -62,227 +42,109 @@ Key features include user authentication, shopping cart functionality, order man
 
   return (
     <>
-      <SEOHead 
-        title={`${project.title} - Project Details`}
+      <SEOHead
+        title={`${project.title} - Project`}
         description={project.description}
-        keywords={`${project.tags.join(', ')}, project details, case study`}
-        url={`https://alexchen.dev/projects/${id}`}
+        keywords={`${project.tags.join(', ')}, project details, portfolio`}
       />
       <div className="min-h-screen">
-        <div className="pt-16">
-      {/* Hero Section */}
-      <section className="py-12 bg-gradient-hero/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-6">
-            {/* Back Button */}
+        <section className="relative overflow-hidden border-b border-border/60 bg-gradient-hero/5 py-12 sm:py-20">
+          <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/15 blur-[120px]" aria-hidden="true" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link to="/projects">
-              <Button variant="outline" className="glass border-primary/20 hover:border-primary/40">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Projects
+              <Button variant="outline" className="mb-10 rounded-full border-primary/20 bg-background/40 hover:border-primary/40">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                All projects
               </Button>
             </Link>
 
-            {/* Project Header */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <Badge key={tag} variant="secondary" className="glass">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-              
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-                {project.title}
-              </h1>
-              
-              <p className="text-xl text-muted-foreground max-w-3xl">
-                {project.description}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4">
-                <Button 
-                  className="bg-gradient-primary hover:shadow-glow transition-all duration-300"
-                  asChild
-                >
-                  <a href={project.live} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    View Live Demo
-                  </a>
-                </Button>
-                <Button 
-                  variant="outline" 
-                  className="glass border-primary/20 hover:border-primary/40"
-                  asChild
-                >
-                  <a href={project.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="w-4 h-4 mr-2" />
-                    View Source Code
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Project Images */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {project.images.map((image, index) => (
-              <div 
-                key={index}
-                className="aspect-video bg-gradient-primary/20 rounded-xl overflow-hidden group hover:scale-105 transition-transform duration-300"
-              >
-                <div className="w-full h-full bg-gradient-hero/30 flex items-center justify-center">
-                  <div className="text-2xl font-bold text-primary/50">
-                    Screenshot {index + 1}
-                  </div>
+            <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+              <div className="max-w-3xl space-y-6">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary" className="glass rounded-full px-3">{tag}</Badge>
+                  ))}
+                </div>
+                <div>
+                  <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-primary">{project.category}</p>
+                  <h1 className="text-4xl font-bold tracking-[-0.05em] sm:text-6xl">{project.title}</h1>
+                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{project.description}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Project Details */}
-      <section className="py-12 bg-surface/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Overview */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Lightbulb className="w-5 h-5 text-primary" />
-                    <span>Project Overview</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="prose prose-lg text-muted-foreground">
-                  {project.longDescription.split('\n\n').map((paragraph, index) => (
-                    <p key={index} className="mb-4">
-                      {paragraph}
-                    </p>
-                  ))}
-                </CardContent>
-              </Card>
-
-              {/* Challenges */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle>Challenges & Solutions</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {project.challenges.map((challenge, index) => (
-                    <div key={index} className="space-y-2">
-                      <h4 className="font-semibold text-destructive">Challenge:</h4>
-                      <p className="text-muted-foreground">{challenge}</p>
-                      <h4 className="font-semibold text-success">Solution:</h4>
-                      <p className="text-muted-foreground">{project.solutions[index]}</p>
-                      {index < project.challenges.length - 1 && (
-                        <hr className="border-border my-4" />
-                      )}
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              {/* Results */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle>Results & Impact</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {project.results.map((result, index) => (
-                      <li key={index} className="flex items-start space-x-2">
-                        <div className="w-2 h-2 bg-gradient-primary rounded-full mt-2 flex-shrink-0" />
-                        <span className="text-muted-foreground">{result}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              {(project.live_url || project.github_url) && (
+                <div className="flex flex-wrap gap-3">
+                  {project.live_url && (
+                    <Button className="rounded-full bg-gradient-primary px-5 shadow-glow" asChild>
+                      <a href={project.live_url} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Live project
+                      </a>
+                    </Button>
+                  )}
+                  {project.github_url && (
+                    <Button variant="outline" className="rounded-full border-primary/20 bg-background/40 px-5" asChild>
+                      <a href={project.github_url} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" />
+                        Source code
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Project Info */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle>Project Info</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center space-x-3">
-                    <Calendar className="w-4 h-4 text-primary" />
-                    <div>
-                      <div className="text-sm text-muted-foreground">Year</div>
-                      <div className="font-medium">{project.date}</div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center space-x-3">
-                    <Code className="w-4 h-4 text-primary" />
-                    <div>
-                      <div className="text-sm text-muted-foreground">Category</div>
-                      <div className="font-medium">{project.category}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-3">
-                    <User className="w-4 h-4 text-primary" />
-                    <div>
-                      <div className="text-sm text-muted-foreground">Role</div>
-                      <div className="font-medium">{project.role}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-3">
-                    <Calendar className="w-4 h-4 text-primary" />
-                    <div>
-                      <div className="text-sm text-muted-foreground">Duration</div>
-                      <div className="font-medium">{project.duration}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Technologies Used */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle>Technologies Used</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="glass">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Next Project */}
-              <Card className="glass border-primary/20">
-                <CardHeader>
-                  <CardTitle>Next Project</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Link to="/projects/2" className="block hover:text-primary transition-colors">
-                    <div className="font-medium">Task Management App</div>
-                    <div className="text-sm text-muted-foreground">Collaborative project management tool</div>
-                  </Link>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
           </div>
         </section>
-        </div>
+
+        <section className="py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8">
+            <div className="overflow-hidden rounded-3xl border border-border/70 bg-card/60">
+              {project.image_url ? (
+                <img
+                  src={project.image_url}
+                  alt={`${project.title} project`}
+                  className="aspect-video h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-primary/20 via-background to-secondary/20">
+                  <span className="text-8xl font-bold tracking-tighter text-primary/40">{project.title.charAt(0)}</span>
+                </div>
+              )}
+            </div>
+
+            <Card className="h-fit rounded-3xl border-border/70 bg-card/60">
+              <CardContent className="space-y-6 p-6">
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Project details</p>
+                  <h2 className="text-xl font-semibold">At a glance</h2>
+                </div>
+                <div className="flex items-center gap-3 border-t border-border/60 pt-5">
+                  <Calendar className="h-4 w-4 text-primary" />
+                  <div>
+                    <p className="text-xs text-muted-foreground">Date</p>
+                    <p className="font-medium">{project.date}</p>
+                  </div>
+                </div>
+                <div className="border-t border-border/60 pt-5">
+                  <p className="mb-3 text-xs text-muted-foreground">Built with</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="outline" className="border-border/70">{tag}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-3xl border-border/70 bg-card/60 lg:col-span-2">
+              <CardContent className="p-6 sm:p-8">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Overview</p>
+                <h2 className="mb-4 text-2xl font-semibold tracking-tight">About this project</h2>
+                <p className="max-w-4xl whitespace-pre-line leading-relaxed text-muted-foreground">{project.description}</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </div>
     </>
   );

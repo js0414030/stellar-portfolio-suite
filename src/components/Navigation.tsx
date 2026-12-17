@@ -77,22 +77,28 @@ const Navigation = () => {
           {/* Social Links & CTA */}
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
-            <a
-              href="https://github.com/js0414030"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/jatin-sharma-a9506a258/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
+            {personalInfo?.github_url && (
+              <a
+                href={personalInfo.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="text-muted-foreground hover:text-primary transition-colors duration-300"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+            )}
+            {personalInfo?.linkedin_url && (
+              <a
+                href={personalInfo.linkedin_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="text-muted-foreground hover:text-primary transition-colors duration-300"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+            )}
             {isAdmin && (
               <Button 
                 variant="outline" 
@@ -116,19 +122,19 @@ const Navigation = () => {
                 <LogOut className="w-4 h-4 mr-2" />
                 Logout
               </Button>
-            ) : (
+            ) : personalInfo?.resume_url ? (
               <Button 
                 variant="outline" 
                 size="sm"
                 className="glass border-primary/20 hover:border-primary/40 hover:bg-primary/10"
                 asChild
               >
-                <a href="https://docs.google.com/document/d/1ThHG5nQIA26Dmmi8UZVfJrkR3i9UZOYN/edit?usp=drive_link&ouid=103757901041718067075&rtpof=true&sd=true" download>
+https                <a href={personalInfo.resume_url} download>
                   <Download className="w-4 h-4 mr-2" />
                   Resume
                 </a>
               </Button>
-            )}
+            ) : null}
           </div>
 
           {/* Mobile Menu Button */}
@@ -161,24 +167,28 @@ const Navigation = () => {
               <div className="flex flex-col space-y-4 px-3 pt-4 border-t border-border/20">
                 <div className="flex items-center space-x-4">
                   <ThemeToggle />
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
-                    aria-label="GitHub Profile"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
-                    aria-label="LinkedIn Profile"
-                  >
-                    <Linkedin className="w-5 h-5" />
-                  </a>
+                  {personalInfo?.github_url && (
+                    <a
+                      href={personalInfo.github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                      aria-label="GitHub profile"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                  )}
+                  {personalInfo?.linkedin_url && (
+                    <a
+                      href={personalInfo.linkedin_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                      aria-label="LinkedIn profile"
+                    >
+                      <Linkedin className="w-5 h-5" />
+                    </a>
+                  )}
                 </div>
                 {isAdmin && (
                   <Button 
@@ -207,19 +217,19 @@ const Navigation = () => {
                     <LogOut className="w-4 h-4 mr-2" />
                     Logout
                   </Button>
-                ) : (
+                ) : personalInfo?.resume_url ? (
                   <Button 
                     variant="outline" 
                     size="sm"
                     className="glass border-primary/20 hover:border-primary/40 hover:bg-primary/10 w-full"
                     asChild
                   >
-                    <a href="https://docs.google.com/document/d/1ThHG5nQIA26Dmmi8UZVfJrkR3i9UZOYN/edit?usp=drive_link&ouid=103757901041718067075&rtpof=true&sd=true" download>
+                    <a href={personalInfo.resume_url} download>
                       <Download className="w-4 h-4 mr-2" />
                       Download Resume
                     </a>
                   </Button>
-                )}
+                ) : null}
               </div>
             </div>
           </div>
